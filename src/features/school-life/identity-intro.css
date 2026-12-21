@@ -1,0 +1,89 @@
+/* مقدمة هوية القادسية: خمسة مشاهد بطيئة تشرح من أين جاء الشعار. */
+.qii-root {
+  --qii-bg: #f2e2d1;
+  --qii-ink: #382f42;
+  --qii-mark: #5e5486;
+  --qii-soft: #b0a8cc;
+  --qii-lav: #9388b8;
+  position: fixed; inset: 0; z-index: 9999;
+  display: grid; grid-template-rows: 1fr auto auto; justify-items: center; align-items: center;
+  gap: 1rem; padding: 3.5rem 1.25rem 1.75rem;
+  background: var(--qii-bg); color: var(--qii-ink);
+  opacity: 1; transition: opacity 700ms ease;
+}
+.qii-root[data-leaving] { opacity: 0; pointer-events: none; }
+
+.qii-skip {
+  position: absolute; top: 1rem; inset-inline-start: 1rem;
+  padding: .5rem 1rem; border-radius: 999px; border: 1px solid var(--qii-ink);
+  background: transparent; color: var(--qii-ink); font: inherit; font-size: .9rem; font-weight: 700; cursor: pointer;
+}
+.qii-skip:hover, .qii-skip:focus-visible { background: var(--qii-ink); color: var(--qii-bg); outline: none; }
+
+.qii-stage { height: min(58vh, 560px); width: auto; max-width: 92vw; overflow: visible; }
+.qii-stage path, .qii-stage rect { transform-box: view-box; }
+
+/* ---- مشهد ١: طبقات إثراء ---- */
+.qii-slab { fill: var(--qii-soft); stroke: var(--qii-lav); stroke-width: 4; opacity: 0;
+  animation: qii-slab-in 900ms cubic-bezier(.2,.7,.2,1) calc(var(--i) * 420ms) forwards; }
+@keyframes qii-slab-in { from { opacity: 0; transform: translateY(60px); } to { opacity: 1; transform: none; } }
+.qii-root:not([data-scene="0"]):not([data-scene="1"]) .qii-ithra { opacity: 0; }
+.qii-ithra { transition: opacity 1400ms ease 2600ms; }
+.qii-root[data-scene="1"] .qii-ithra { opacity: 0; }
+
+/* ---- الصخرتان: تنزلان ثم ترتفعان إلى موضع النقطتين ---- */
+.qii-rock { fill: var(--qii-mark); transform: translateY(640px); opacity: 0;
+  animation: qii-rock-in 900ms ease 1900ms forwards; }
+@keyframes qii-rock-in { from { opacity: 0; } to { opacity: 1; } }
+.qii-root[data-scene="1"] .qii-rock { opacity: 1; animation: qii-rock-move 5600ms cubic-bezier(.45,.05,.25,1) forwards; }
+.qii-root[data-scene="1"] .qii-rock-r { animation-delay: 220ms; }
+@keyframes qii-rock-move {
+  0% { transform: translateY(640px); }
+  32% { transform: translateY(940px); }
+  100% { transform: translateY(0); }
+}
+.qii-root[data-scene="2"] .qii-rock, .qii-root[data-scene="3"] .qii-rock, .qii-root[data-scene="4"] .qii-rock {
+  opacity: 1; transform: none; animation: none;
+}
+
+/* ---- مشهد ٣: جسم الحرف وخطوط إثراء ---- */
+.qii-body path { fill: var(--qii-mark); opacity: 0; }
+.qii-root[data-scene="2"] .qii-body path { animation: qii-body-in 4200ms cubic-bezier(.3,.1,.2,1) forwards; }
+@keyframes qii-body-in {
+  0% { opacity: 0; transform: translate(calc(var(--cx) * -.16), calc(var(--cy) * -.16)); }
+  35% { opacity: 1; transform: translate(calc(var(--cx) * -.16), calc(var(--cy) * -.16)); }
+  100% { opacity: 1; transform: none; }
+}
+.qii-root[data-scene="3"] .qii-body path, .qii-root[data-scene="4"] .qii-body path { opacity: 1; animation: none; }
+
+/* ---- مشهد ٤: برج الخبر يتحول إلى العمود ---- */
+.qii-tower { fill: var(--qii-lav); opacity: 0; transform-origin: 1050px 1440px; transform-box: view-box; }
+.qii-root[data-scene="3"] .qii-tower { animation: qii-tower 5000ms ease forwards; }
+@keyframes qii-tower {
+  0% { opacity: 0; transform: scaleY(.55); }
+  30% { opacity: 1; transform: none; }
+  62% { opacity: 1; }
+  100% { opacity: 0; }
+}
+.qii-column { fill: var(--qii-mark); opacity: 0; }
+.qii-root[data-scene="3"] .qii-column { animation: qii-col 5000ms ease forwards; }
+@keyframes qii-col { 0%, 55% { opacity: 0; } 100% { opacity: 1; } }
+.qii-root[data-scene="4"] .qii-column { opacity: 1; }
+
+/* ---- مشهد ٥: الشعار كاملًا ---- */
+.qii-root[data-scene="4"] .qii-stage { animation: qii-final 3800ms ease forwards; }
+@keyframes qii-final { from { transform: scale(1); } to { transform: scale(1.04); } }
+
+/* ---- النصوص ---- */
+.qii-caption { text-align: center; max-width: 36rem; animation: qii-caption-in 800ms ease both; }
+.qii-caption h2 { margin: 0 0 .35rem; font-size: clamp(1.35rem, 4.5vw, 2rem); font-weight: 800; color: var(--qii-mark); }
+.qii-caption p { margin: 0; font-size: clamp(.95rem, 3vw, 1.15rem); line-height: 1.8; }
+@keyframes qii-caption-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+
+.qii-dots { display: flex; gap: .5rem; list-style: none; margin: 0; padding: 0; }
+.qii-dots li { width: .6rem; height: .6rem; border-radius: 50%; background: var(--qii-soft); transition: background 400ms, transform 400ms; }
+.qii-dots li[data-on] { background: var(--qii-mark); transform: scale(1.2); }
+
+@media (prefers-reduced-motion: reduce) {
+  .qii-root { display: none; }
+}

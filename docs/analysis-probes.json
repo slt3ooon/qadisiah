@@ -1,0 +1,93 @@
+[
+  {
+    "case": "no attendance rows; student created on last day",
+    "actual": {
+      "startAcademicYearDate": "2026-09-06",
+      "endAcademicYearDate": "2026-09-10",
+      "totalAcademicDays": 5,
+      "presentDays": 5,
+      "absentDays": 0,
+      "lateDays": 0,
+      "excusedDays": 0,
+      "attendanceRate": 100,
+      "lateRate": 0,
+      "absenceRate": 0,
+      "attendanceChartData": [
+        {
+          "name": "حاضر",
+          "value": 5,
+          "fill": "hsl(var(--success))"
+        }
+      ]
+    }
+  },
+  {
+    "case": "one excused record in explicit mode",
+    "actual": {
+      "startAcademicYearDate": "2026-09-06",
+      "endAcademicYearDate": "2026-09-10",
+      "totalAcademicDays": 1,
+      "presentDays": 1,
+      "absentDays": 0,
+      "lateDays": 0,
+      "excusedDays": 0,
+      "attendanceRate": 100,
+      "lateRate": 0,
+      "absenceRate": 0,
+      "attendanceChartData": [
+        {
+          "name": "حاضر",
+          "value": 1,
+          "fill": "hsl(var(--success))"
+        }
+      ]
+    }
+  },
+  {
+    "case": "one late record in explicit mode",
+    "actual": {
+      "startAcademicYearDate": "2026-09-06",
+      "endAcademicYearDate": "2026-09-10",
+      "totalAcademicDays": 1,
+      "presentDays": 0,
+      "absentDays": 0,
+      "lateDays": 1,
+      "excusedDays": 0,
+      "attendanceRate": 50,
+      "lateRate": 100,
+      "absenceRate": 0,
+      "attendanceChartData": [
+        {
+          "name": "متأخر",
+          "value": 1,
+          "fill": "hsl(var(--warning))"
+        }
+      ]
+    }
+  },
+  {
+    "case": "backend returns error on term save",
+    "actual": {
+      "promiseResolved": true,
+      "localCachePresent": true
+    }
+  },
+  {
+    "case": "enqueue second action while first is syncing",
+    "actual": {
+      "requestsSent": 1,
+      "remaining": 0
+    },
+    "expected": {
+      "requestsSent": 1,
+      "remaining": 1
+    }
+  },
+  {
+    "case": "actual installed PostgREST builder catch API (no network request)",
+    "actual": {
+      "catchType": "undefined",
+      "thenType": "function"
+    }
+  }
+]

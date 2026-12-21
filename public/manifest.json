@@ -1,0 +1,19 @@
+{
+  "short_name": "كشوفي",
+  "name": "نظام كشوفي - إدارة المدرسة والرصد الميداني",
+  "icons": [
+    {
+      "src": "/favicon.png",
+      "sizes": "192x192 512x512",
+      "type": "image/png"
+    }
+  ],
+  "id": "/",
+  "start_url": "/",
+  "background_color": "#0d1117",
+  "theme_color": "#3b82f6",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "ar",
+  "dir": "rtl"
+}

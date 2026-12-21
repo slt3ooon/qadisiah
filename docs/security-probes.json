@@ -1,0 +1,77 @@
+{
+  "executedAt": "2026-09-19T17:17:08.247Z",
+  "scope": "Local source execution with fully mocked Supabase; no network and no PostgreSQL execution",
+  "passed": 10,
+  "results": [
+    {
+      "name": "bootstrap rejects absent gate and absent bypass action",
+      "status": 401,
+      "privilegedPasswordMutationReached": false,
+      "mutationCount": 0,
+      "reproduced": true
+    },
+    {
+      "name": "bootstrap sync_admin accepts no authorization and no gate",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 4,
+      "reproduced": true
+    },
+    {
+      "name": "bootstrap sync_wkroh accepts no authorization and no gate",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 4,
+      "reproduced": true
+    },
+    {
+      "name": "school registration rejects ordinary existing role",
+      "status": 409,
+      "privilegedPasswordMutationReached": false,
+      "mutationCount": 1,
+      "reproduced": true
+    },
+    {
+      "name": "school registration resets existing account when role query errors",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 5,
+      "reproduced": true
+    },
+    {
+      "name": "school registration special account bypasses existing role rejection",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 6,
+      "reproduced": true
+    },
+    {
+      "name": "ordinary teacher rejected by Edge reset",
+      "status": 403,
+      "privilegedPasswordMutationReached": false,
+      "mutationCount": 0,
+      "reproduced": true
+    },
+    {
+      "name": "unapproved counselor accepted by Edge reset",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 3,
+      "reproduced": true
+    },
+    {
+      "name": "student with credential requires password",
+      "status": 200,
+      "privilegedPasswordMutationReached": false,
+      "mutationCount": 0,
+      "reproduced": true
+    },
+    {
+      "name": "student credential lookup error falls back to name and returns session",
+      "status": 200,
+      "privilegedPasswordMutationReached": true,
+      "mutationCount": 2,
+      "reproduced": true
+    }
+  ]
+}

@@ -1,0 +1,695 @@
+/* =========================================================================
+   الزجاج السائل (Liquid Glass) — على نهج تصميم آبل الأخير (iOS 26)
+   المبدأ: الزجاج لطبقة التنقل والتحكم فقط (الشريط السفلي، الشريط العلوي، الجزيرة
+   العائمة للتنبيهات، الأدراج والنوافذ، الزر العائم)، والمحتوى يبقى صلباً واضحاً.
+   هذا الملف يُحمَّل بعد styles.css. الطباعة غير متأثرة (شاشة فقط).
+   ========================================================================= */
+@media screen {
+  :root {
+    --lg-tint: rgba(250, 248, 244, 0.62);
+    --lg-tint-strong: rgba(250, 248, 244, 0.86);
+    --lg-rim: rgba(255, 255, 255, 0.75);
+    --lg-edge: rgba(62, 61, 58, 0.10);
+    --lg-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 -1px 0 rgba(255, 255, 255, 0.35), inset 0 0 0 0.5px rgba(255, 255, 255, 0.6);
+    --lg-drop: 0 12px 32px rgba(40, 36, 28, 0.16), 0 2px 6px rgba(40, 36, 28, 0.08);
+    --lg-blur: blur(22px) saturate(185%);
+    --lg-accent: #1E5631;
+    --lg-accent-glass: rgba(30, 86, 49, 0.12);
+  }
+  html[data-theme="dark"] {
+    --lg-tint: rgba(36, 37, 34, 0.62);
+    --lg-tint-strong: rgba(36, 37, 34, 0.88);
+    --lg-rim: rgba(255, 255, 255, 0.16);
+    --lg-edge: rgba(0, 0, 0, 0.35);
+    --lg-shine: inset 0 1px 0 rgba(255, 255, 255, 0.16), inset 0 -1px 0 rgba(255, 255, 255, 0.04), inset 0 0 0 0.5px rgba(255, 255, 255, 0.10);
+    --lg-drop: 0 14px 36px rgba(0, 0, 0, 0.45), 0 2px 6px rgba(0, 0, 0, 0.3);
+    --lg-accent: #86CFA0;
+    --lg-accent-glass: rgba(134, 207, 160, 0.16);
+  }
+
+  /* ---------- مادة الزجاج المشتركة ---------- */
+  html[data-theme] #mobile-bottom-nav,
+  html[data-theme] #q-topbar,
+  html[data-theme] #ai-fab-btn,
+  html[data-theme] #mobile-more-drawer > div,
+  html[data-theme] .ks-segmented-bar {
+    background: var(--lg-tint) !important;
+    -webkit-backdrop-filter: var(--lg-blur);
+    backdrop-filter: var(--lg-blur);
+    border: 1px solid var(--lg-rim) !important;
+    box-shadow: var(--lg-shine), var(--lg-drop) !important;
+  }
+
+  /* ---------- الشريط السفلي: كبسولة عائمة منفصلة عن الحواف ---------- */
+  html[data-theme] #mobile-bottom-nav {
+    left: 12px !important;
+    right: 12px !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 10px) !important;
+    transform: none !important;
+    width: auto !important;
+    max-width: 560px;
+    margin-inline: auto;
+    border-radius: 32px !important;
+    padding: 6px !important;
+  }
+  html[data-theme] #mobile-bottom-nav-items { gap: 2px; }
+  html[data-theme] #mobile-bottom-nav .q-nav-btn {
+    border-radius: 26px !important;
+    min-height: 54px;
+    color: #4E4A44;
+    transition: background-color .25s ease, color .25s ease, transform .2s cubic-bezier(.3, 1.5, .5, 1);
+  }
+  html[data-theme="dark"] #mobile-bottom-nav .q-nav-btn { color: #D6D0C6; }
+  html[data-theme] #mobile-bottom-nav .q-nav-btn:active { transform: scale(0.92); }
+  /* العنصر النشط: «عدسة» زجاجية ملوّنة بلون المدرسة */
+  html[data-theme] #mobile-bottom-nav .q-nav-btn.is-active {
+    background: var(--lg-accent-glass) !important;
+    color: var(--lg-accent) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 0 0 0.5px rgba(30, 86, 49, 0.18);
+  }
+  html[data-theme="dark"] #mobile-bottom-nav .q-nav-btn.is-active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), inset 0 0 0 0.5px rgba(134, 207, 160, 0.25); }
+  /* مسافة أسفل المحتوى حتى لا يختفي آخره تحت الكبسولة */
+  html[data-theme] #app-shell { padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 7.5rem) !important; }
+
+  /* ---------- الشريط العلوي: كبسولة زجاجية ثابتة أعلى الشاشة ---------- */
+  html[data-theme] #app-shell > #q-topbar-wrap {
+    position: sticky !important;
+    top: 0;
+    z-index: 35;
+    padding-top: calc(env(safe-area-inset-top, 0px) + 8px) !important;
+  }
+  html[data-theme] #q-topbar { border-radius: 24px !important; }
+
+  /* ---------- الزر العائم (المساعد): زجاج بلمسة خضراء ---------- */
+  html[data-theme] #ai-fab-btn {
+    background: linear-gradient(135deg, rgba(30, 86, 49, 0.88), rgba(22, 70, 40, 0.80)) !important;
+    border-color: rgba(255, 255, 255, 0.35) !important;
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 92px) !important;
+    left: 16px !important;
+  }
+
+  /* ---------- درج «المزيد»: ورقة زجاجية عائمة بحواف منفصلة ---------- */
+  html[data-theme] #mobile-more-drawer {
+    background: rgba(20, 18, 14, 0.22) !important;
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
+    padding: 0 10px calc(env(safe-area-inset-bottom, 0px) + 10px);
+  }
+  html[data-theme] #mobile-more-drawer > div {
+    background: var(--lg-tint-strong) !important;
+    border-radius: 34px !important;
+  }
+  html[data-theme] #mobile-more-drawer > div > div:first-child { border-color: var(--lg-edge) !important; }
+
+  /* ---------- أشرطة التبويب: كبسولة زجاجية ---------- */
+  html[data-theme] .ks-segmented-bar { border-radius: 22px !important; }
+  html[data-theme] .ks-dock-btn.active, html[data-theme] .ks-sp-tab-btn.active { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 3px 10px rgba(30, 86, 49, 0.25) !important; }
+
+  /* ---------- النوافذ المنبثقة: خلفية ضبابية خفيفة بدل الستارة الداكنة الثقيلة ---------- */
+  html[data-theme] [role="dialog"].fixed.inset-0 { -webkit-backdrop-filter: blur(8px) saturate(140%); backdrop-filter: blur(8px) saturate(140%); }
+  html[data-theme] [role="dialog"].fixed.inset-0 > div.rounded-3xl { border-radius: 30px !important; box-shadow: var(--lg-shine), 0 24px 60px rgba(0, 0, 0, 0.28) !important; }
+
+  /* ---------- البطاقات: حافة ضوئية رفيعة على طريقة آبل (المحتوى يبقى صلباً) ---------- */
+  html[data-theme] #app-shell .neu-raised { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 1px 2px rgba(40, 36, 28, 0.06), 0 8px 24px rgba(40, 36, 28, 0.07) !important; }
+  html[data-theme="dark"] #app-shell .neu-raised { box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06), 0 1px 2px rgba(0, 0, 0, 0.4) !important; }
+
+  /* ---------- الجزيرة العائمة (Dynamic Island) للتنبيهات ---------- */
+  html[data-theme] #toast-container {
+    top: calc(env(safe-area-inset-top, 0px) + 10px) !important;
+    bottom: auto !important;
+    align-items: center;
+    width: auto !important;
+    max-width: min(92vw, 440px) !important;
+  }
+  html[data-theme] #toast-container > .q-island {
+    background: rgba(8, 8, 8, 0.92) !important;
+    color: #fff !important;
+    border: 1px solid rgba(255, 255, 255, 0.10) !important;
+    border-radius: 24px !important;
+    padding: 10px 18px 10px 14px !important;
+    min-height: 42px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35) !important;
+    -webkit-backdrop-filter: blur(20px);
+    backdrop-filter: blur(20px);
+    transform-origin: top center;
+    animation: q-island-in .5s cubic-bezier(.2, 1.35, .4, 1) both;
+    line-height: 1.5;
+  }
+  html[data-theme] #toast-container > .q-island::before {
+    content: "";
+    flex: none;
+    width: 9px;
+    height: 9px;
+    border-radius: 999px;
+    background: #34C759;
+    box-shadow: 0 0 10px rgba(52, 199, 89, 0.8);
+  }
+  html[data-theme] #toast-container > .q-island[data-tone="error"]::before { background: #FF453A; box-shadow: 0 0 10px rgba(255, 69, 58, 0.8); }
+  html[data-theme] #toast-container > .q-island[data-tone="info"]::before { background: #FFD60A; box-shadow: 0 0 10px rgba(255, 214, 10, 0.7); }
+  html[data-theme] #toast-container > .q-island button { background: rgba(255, 255, 255, 0.16) !important; border-radius: 999px !important; }
+  @keyframes q-island-in {
+    0% { opacity: 0; transform: scale(0.35, 0.6); border-radius: 999px; }
+    60% { opacity: 1; }
+    100% { opacity: 1; transform: scale(1, 1); }
+  }
+
+  /* ---------- إمكانية الوصول: من يطلب شفافية أقل أو حركة أقل ---------- */
+  @media (prefers-reduced-transparency: reduce) {
+    html[data-theme] #mobile-bottom-nav, html[data-theme] #q-topbar, html[data-theme] #mobile-more-drawer > div, html[data-theme] .ks-segmented-bar { background: var(--lg-tint-strong) !important; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html[data-theme] #toast-container > .q-island { animation: none; }
+    html[data-theme] #mobile-bottom-nav .q-nav-btn { transition: none; }
+  }
+}
+/* متصفحات لا تدعم الضبابية: لون شبه صلب حتى يبقى النص واضحاً */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  html[data-theme] #mobile-bottom-nav, html[data-theme] #q-topbar, html[data-theme] #mobile-more-drawer > div, html[data-theme] .ks-segmented-bar { background: var(--lg-tint-strong) !important; }
+}
+/* الشريط العلوي الثابت: overflow-x:hidden على الصفحة يعطّل الالتصاق، و clip يمنع التمرير الأفقي بدون تعطيله */
+@supports (overflow: clip) {
+  html, body { overflow-x: clip !important; }
+}
+
+/* =========================================================================
+   «تخصيص» على نهج iOS 26: النمط «شفاف» (Clear) و«مظلل» (Tinted)
+   خلفية جدارية ملونة ضبابية ثابتة، وكل الأسطح زجاج شفاف بحافة ضوئية.
+   الضبابية الحقيقية (backdrop-filter) للطبقات العائمة فقط لأجل سرعة الجوال؛
+   البطاقات فوق الجدارية الناعمة شفافة بلون، فتبدو زجاجاً دون كلفة.
+   ========================================================================= */
+@media screen {
+  html[data-style="glass"], html[data-style="tinted"] {
+    --gw-base: #C9D6D8;
+    --gw-1: rgba(86, 168, 160, 0.50); --gw-2: rgba(226, 182, 120, 0.50); --gw-3: rgba(206, 132, 128, 0.40); --gw-4: rgba(60, 120, 96, 0.32); --gw-5: rgba(110, 140, 196, 0.35);
+    --g-card: rgba(255, 255, 255, 0.50);
+    --g-card-2: rgba(255, 255, 255, 0.46);
+    --g-field: rgba(255, 255, 255, 0.72);
+    --g-rim: rgba(255, 255, 255, 0.78);
+    --g-rim-soft: rgba(255, 255, 255, 0.45);
+    --g-shine: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 0.5px rgba(255, 255, 255, 0.55);
+    --g-drop: 0 8px 28px rgba(30, 40, 45, 0.12);
+    --g-green: rgba(30, 110, 60, 0.14); --g-amber: rgba(225, 160, 50, 0.20); --g-red: rgba(205, 70, 90, 0.14); --g-blue: rgba(50, 110, 210, 0.14);
+  }
+  html[data-style="glass"][data-theme="dark"], html[data-style="tinted"][data-theme="dark"] {
+    --gw-base: #1C2026;
+    --gw-1: rgba(28, 96, 104, 0.80); --gw-2: rgba(120, 72, 40, 0.55); --gw-3: rgba(110, 40, 60, 0.60); --gw-4: rgba(24, 70, 48, 0.70); --gw-5: rgba(30, 48, 96, 0.75);
+    --g-card: rgba(22, 24, 28, 0.52);
+    --g-card-2: rgba(10, 12, 14, 0.34);
+    --g-field: rgba(10, 12, 14, 0.55);
+    --g-rim: rgba(255, 255, 255, 0.16);
+    --g-rim-soft: rgba(255, 255, 255, 0.09);
+    --g-shine: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 0.5px rgba(255, 255, 255, 0.08);
+    --g-drop: 0 8px 28px rgba(0, 0, 0, 0.35);
+    --g-green: rgba(134, 207, 160, 0.16); --g-amber: rgba(232, 194, 119, 0.16); --g-red: rgba(240, 160, 176, 0.14); --g-blue: rgba(157, 203, 240, 0.14);
+  }
+  /* «مظلل»: زجاج أكثف بلمسة خضراء المدرسة — أسهل للقراءة الطويلة */
+  html[data-style="tinted"] { --g-card: rgba(236, 246, 239, 0.78); --g-card-2: rgba(226, 240, 230, 0.62); --g-rim: rgba(255, 255, 255, 0.85); }
+  html[data-style="tinted"][data-theme="dark"] { --g-card: rgba(18, 40, 28, 0.74); --g-card-2: rgba(12, 30, 20, 0.6); --g-rim: rgba(134, 207, 160, 0.20); }
+
+  /* ---------- الجدارية ---------- */
+  html[data-style="glass"] body, html[data-style="tinted"] body,
+  html[data-style="glass"] #app-shell, html[data-style="tinted"] #app-shell,
+  html[data-style="glass"] #student-portal-shell, html[data-style="tinted"] #student-portal-shell {
+    background-color: var(--gw-base) !important;
+  }
+  html[data-style="glass"] #app-shell, html[data-style="tinted"] #app-shell,
+  html[data-style="glass"] #student-portal-shell, html[data-style="tinted"] #student-portal-shell {
+    background-color: transparent !important; position: relative; isolation: isolate;
+  }
+  html[data-style="glass"] body::before, html[data-style="tinted"] body::before {
+    content: ""; position: fixed; inset: -10vmax; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(42vmax 38vmax at 12% 8%, var(--gw-1), transparent 70%),
+      radial-gradient(46vmax 40vmax at 92% 34%, var(--gw-2), transparent 70%),
+      radial-gradient(40vmax 44vmax at 30% 78%, var(--gw-3), transparent 70%),
+      radial-gradient(36vmax 32vmax at 80% 92%, var(--gw-4), transparent 70%),
+      radial-gradient(34vmax 30vmax at 55% 50%, var(--gw-5), transparent 72%),
+      var(--gw-base);
+  }
+  html[data-style="glass"] .ks-shell, html[data-style="tinted"] .ks-shell { background: transparent !important; box-shadow: none !important; }
+
+  /* ---------- الأسطح: زجاج ---------- */
+  html[data-style="glass"] :is(#q-g, body) .neu-raised, html[data-style="glass"] :is(#q-g, body) .ks-card, html[data-style="glass"] :is(#q-g, body) .ks-class-card, html[data-style="glass"] :is(#q-g, body) .calm-focus-card, html[data-style="glass"] :is(#q-g, body) .q-more-folder, html[data-style="glass"] :is(#q-g, body) .q-search-panel, html[data-style="glass"] :is(#q-g, body) .q-more-item, html[data-style="glass"] :is(#q-g, body) #q-topbar,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised, html[data-style="tinted"] :is(#q-g, body) .ks-card, html[data-style="tinted"] :is(#q-g, body) .ks-class-card, html[data-style="tinted"] :is(#q-g, body) .calm-focus-card, html[data-style="tinted"] :is(#q-g, body) .q-more-folder, html[data-style="tinted"] :is(#q-g, body) .q-search-panel, html[data-style="tinted"] :is(#q-g, body) .q-more-item, html[data-style="tinted"] :is(#q-g, body) #q-topbar,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E1\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#ECE8E3\],
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2DDD5\],
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-200,
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-50\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-50\/50,
+  html[data-style="glass"] :is(#q-g, body) .bg-slate-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E0\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#F2EFEA\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE5DD\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E0\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#DFD9CE\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#D8D3CB\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E6E1D9\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/75,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EEEAE3\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/50,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/20,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#DDD7CF\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/25,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/80,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EDE9E3\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#DCD6CD\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#EEEAE4\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E2DDD5\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#F3F0EB\],
+  html[data-style="glass"] :is(#q-g, body) .bg-white,
+  html[data-style="glass"] :is(#q-g, body) .bg-white\/80,
+  html[data-style="glass"] :is(#q-g, body) .bg-white\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-white\/60,
+  html[data-style="glass"] :is(#q-g, body) .bg-white\/90,
+  html[data-style="glass"] :is(#q-g, body) .bg-white\/50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E1\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#ECE8E3\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2DDD5\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-200,
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-50\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-50\/50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-slate-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E0\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#F2EFEA\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE5DD\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E0\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#DFD9CE\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#D8D3CB\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E6E1D9\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/75,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EEEAE3\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/20,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#DDD7CF\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/25,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/80,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EDE9E3\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#DCD6CD\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#EEEAE4\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E2DDD5\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#F3F0EB\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-white,
+  html[data-style="tinted"] :is(#q-g, body) .bg-white\/80,
+  html[data-style="tinted"] :is(#q-g, body) .bg-white\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-white\/60,
+  html[data-style="tinted"] :is(#q-g, body) .bg-white\/90,
+  html[data-style="tinted"] :is(#q-g, body) .bg-white\/50 {
+    background-color: var(--g-card) !important; background-image: none !important;
+    border: 1px solid var(--g-rim) !important;
+    box-shadow: var(--g-shine), var(--g-drop) !important;
+  }
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .neu-raised, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .ks-card, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .ks-class-card, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .calm-focus-card, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .q-more-folder, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .q-search-panel, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .q-more-item, html[data-style="glass"][data-theme="dark"] :is(#q-g, body) #q-topbar,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .neu-raised, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .ks-card, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .ks-class-card, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .calm-focus-card, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .q-more-folder, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .q-search-panel, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .q-more-item, html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) #q-topbar,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#ECE8E3\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2DDD5\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-200,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E0\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F2EFEA\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE5DD\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E0\]\/60,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DFD9CE\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#D8D3CB\]\/60,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E6E1D9\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/75,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EEEAE3\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/20,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DDD7CF\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/60,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/25,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/80,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/60,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EDE9E3\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DCD6CD\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EEEAE4\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2DDD5\]\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F3F0EB\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white\/80,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white\/60,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white\/90,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-white\/50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#ECE8E3\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2DDD5\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-200,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-slate-50\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E0\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F2EFEA\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE5DD\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E0\]\/60,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DFD9CE\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#D8D3CB\]\/60,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E6E1D9\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/75,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EEEAE3\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/20,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DDD7CF\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/60,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/25,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/80,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EAE6E1\]\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/60,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2ECE4\]\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EDE9E3\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#DCD6CD\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#EEEAE4\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E2DDD5\]\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F3F0EB\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white\/80,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white\/60,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white\/90,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-white\/50 {
+    background-color: var(--g-card) !important; border-color: var(--g-rim) !important;
+  }
+  /* الأسطح المتداخلة (داخل بطاقة): زجاج أخف بدون ظل حتى لا تتراكم الطبقات */
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .neu-raised, html[data-style="glass"] :is(#q-g, body) .neu-raised .ks-card, html[data-style="glass"] :is(#q-g, body) .neu-raised .q-more-item, html[data-style="tinted"] :is(#q-g, body) .neu-raised .neu-raised, html[data-style="tinted"] :is(#q-g, body) .neu-raised .ks-card, html[data-style="tinted"] :is(#q-g, body) .neu-raised .q-more-item,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#ECE8E3\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-100,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2DDD5\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-50,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-200,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-50\/70,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-50\/50,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-slate-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E0\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#F2EFEA\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE5DD\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E0\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#DFD9CE\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#D8D3CB\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E6E1D9\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/40,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/75,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EEEAE3\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/50,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/20,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#DDD7CF\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/25,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/80,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/60,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EDE9E3\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#DCD6CD\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#EEEAE4\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#E2DDD5\]\/70,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-\[\#F3F0EB\],
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white\/80,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white\/70,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white\/60,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white\/90,
+  html[data-style="glass"] :is(#q-g, body) .neu-raised .bg-white\/50,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#ECE8E3\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-100,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2DDD5\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-50,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-200,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-50\/70,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-50\/50,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-slate-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E0\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#F2EFEA\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE5DD\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E0\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#DFD9CE\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#D8D3CB\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E6E1D9\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/40,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/75,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EEEAE3\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/50,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/20,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#DDD7CF\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/25,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/80,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EAE6E1\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/60,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2ECE4\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EDE9E3\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#DCD6CD\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#EEEAE4\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#E2DDD5\]\/70,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-\[\#F3F0EB\],
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white\/80,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white\/70,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white\/60,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white\/90,
+  html[data-style="tinted"] :is(#q-g, body) .neu-raised .bg-white\/50 {
+    background-color: var(--g-card-2) !important; box-shadow: none !important; border-color: var(--g-rim-soft) !important;
+  }
+  html[data-style="glass"] :is(#q-g, body) .neu-inset, html[data-style="tinted"] :is(#q-g, body) .neu-inset {
+    background-color: var(--g-card-2) !important; border: 1px solid var(--g-rim-soft) !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.08) !important;
+  }
+  html[data-style="glass"] :is(#q-g, body) .neu-btn, html[data-style="tinted"] :is(#q-g, body) .neu-btn {
+    background-color: var(--g-card) !important; border: 1px solid var(--g-rim) !important; box-shadow: var(--g-shine) !important;
+  }
+  html[data-style="glass"] :is(#q-g, body) #app-shell input:not([type="checkbox"]):not([type="radio"]), html[data-style="glass"] :is(#q-g, body) #app-shell select, html[data-style="glass"] :is(#q-g, body) #app-shell textarea, html[data-style="glass"] :is(#q-g, body) #student-portal-shell input:not([type="checkbox"]):not([type="radio"]), html[data-style="glass"] :is(#q-g, body) #student-portal-shell select, html[data-style="glass"] :is(#q-g, body) #student-portal-shell textarea,
+  html[data-style="tinted"] :is(#q-g, body) #app-shell input:not([type="checkbox"]):not([type="radio"]), html[data-style="tinted"] :is(#q-g, body) #app-shell select, html[data-style="tinted"] :is(#q-g, body) #app-shell textarea, html[data-style="tinted"] :is(#q-g, body) #student-portal-shell input:not([type="checkbox"]):not([type="radio"]), html[data-style="tinted"] :is(#q-g, body) #student-portal-shell select, html[data-style="tinted"] :is(#q-g, body) #student-portal-shell textarea {
+    background-color: var(--g-field) !important; border: 1px solid var(--g-rim) !important; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06) !important;
+  }
+  /* ألوان الحالة: زجاج ملوّن شفاف */
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-emerald-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50\/35,
+  html[data-style="glass"] :is(#q-g, body) .bg-emerald-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50\/50,
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50\/25,
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-wa-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#D5EAD9\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E3F1E6\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E8F3EC\],
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-moe-50\/70,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#E7F8EE\],
+  html[data-style="glass"] :is(#q-g, body) .bg-teal-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-emerald-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50\/35,
+  html[data-style="tinted"] :is(#q-g, body) .bg-emerald-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50\/50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50\/25,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-wa-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#D5EAD9\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E3F1E6\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E8F3EC\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-moe-50\/70,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#E7F8EE\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-teal-50 { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-green), var(--g-green)) !important; }
+  html[data-style="glass"] :is(#q-g, body) .bg-amber-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-gold-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-amber-50\/25,
+  html[data-style="glass"] :is(#q-g, body) .bg-gold-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-gold-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-gold-50\/50,
+  html[data-style="glass"] :is(#q-g, body) .bg-amber-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-amber-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FAF8F5\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#ECE6DC\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#F4F1EC\],
+  html[data-style="glass"] :is(#q-g, body) .bg-amber-200,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#F1ECE4\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FFF4DC\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FDE6D8\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FBF3DF\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#F7F3EA\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-amber-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-gold-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-amber-50\/25,
+  html[data-style="tinted"] :is(#q-g, body) .bg-gold-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-gold-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-gold-50\/50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-amber-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-amber-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FAF8F5\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#ECE6DC\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#F4F1EC\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-amber-200,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#F1ECE4\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FFF4DC\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FDE6D8\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FBF3DF\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#F7F3EA\] { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-amber), var(--g-amber)) !important; }
+  html[data-style="glass"] :is(#q-g, body) .bg-rose-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-rose-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-rose-50\/40,
+  html[data-style="glass"] :is(#q-g, body) .bg-pink-100,
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FBE3E4\],
+  html[data-style="glass"] :is(#q-g, body) .bg-\[\#FBEAEA\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-rose-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-rose-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-rose-50\/40,
+  html[data-style="tinted"] :is(#q-g, body) .bg-pink-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FBE3E4\],
+  html[data-style="tinted"] :is(#q-g, body) .bg-\[\#FBEAEA\] { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-red), var(--g-red)) !important; }
+  html[data-style="glass"] :is(#q-g, body) .bg-sky-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-indigo-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-blue-50,
+  html[data-style="glass"] :is(#q-g, body) .bg-sky-100,
+  html[data-style="tinted"] :is(#q-g, body) .bg-sky-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-indigo-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-blue-50,
+  html[data-style="tinted"] :is(#q-g, body) .bg-sky-100 { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-blue), var(--g-blue)) !important; }
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-emerald-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/35,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-emerald-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/25,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-wa-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#D5EAD9\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E3F1E6\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E8F3EC\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/70,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E7F8EE\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-teal-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-emerald-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/35,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-emerald-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/25,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-wa-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#D5EAD9\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E3F1E6\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E8F3EC\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-moe-50\/70,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#E7F8EE\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-teal-50 { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-green), var(--g-green)) !important; }
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-amber-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-gold-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-amber-50\/25,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-gold-50\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-gold-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-gold-50\/50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-amber-50\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-amber-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FAF8F5\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#ECE6DC\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F4F1EC\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-amber-200,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F1ECE4\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FFF4DC\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FDE6D8\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBF3DF\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F7F3EA\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-amber-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-gold-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-amber-50\/25,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-gold-50\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-gold-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-gold-50\/50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-amber-50\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-amber-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FAF8F5\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#ECE6DC\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F4F1EC\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-amber-200,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F1ECE4\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FFF4DC\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FDE6D8\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBF3DF\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#F7F3EA\] { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-amber), var(--g-amber)) !important; }
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-rose-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-rose-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-rose-50\/40,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-pink-100,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBE3E4\],
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBEAEA\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-rose-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-rose-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-rose-50\/40,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-pink-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBE3E4\],
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-\[\#FBEAEA\] { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-red), var(--g-red)) !important; }
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-sky-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-indigo-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-blue-50,
+  html[data-style="glass"][data-theme="dark"] :is(#q-g, body) .bg-sky-100,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-sky-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-indigo-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-blue-50,
+  html[data-style="tinted"][data-theme="dark"] :is(#q-g, body) .bg-sky-100 { background-color: var(--g-card) !important; background-image: linear-gradient(var(--g-blue), var(--g-blue)) !important; }
+
+  /* ---------- الطبقات العائمة في النمط الشفاف: ضبابية حقيقية أقوى ---------- */
+  html[data-style="glass"] #mobile-bottom-nav, html[data-style="glass"] #q-topbar, html[data-style="glass"] #mobile-more-drawer > div,
+  html[data-style="tinted"] #mobile-bottom-nav, html[data-style="tinted"] #q-topbar, html[data-style="tinted"] #mobile-more-drawer > div {
+    -webkit-backdrop-filter: blur(30px) saturate(200%) !important; backdrop-filter: blur(30px) saturate(200%) !important;
+  }
+  html[data-style="glass"] [role="dialog"].fixed.inset-0 > div.rounded-3xl, html[data-style="tinted"] [role="dialog"].fixed.inset-0 > div.rounded-3xl {
+    background-color: var(--g-card) !important; -webkit-backdrop-filter: blur(34px) saturate(190%); backdrop-filter: blur(34px) saturate(190%);
+  }
+  html[data-style="glass"] [role="dialog"].fixed.inset-0, html[data-style="tinted"] [role="dialog"].fixed.inset-0 { background-color: rgba(0, 0, 0, 0.18) !important; }
+
+  /* ---------- لوحة «تخصيص» ---------- */
+  .q-cust-style { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 10px 6px; border-radius: 22px; min-width: 84px; font-weight: 900; font-size: 13px; color: inherit; transition: transform .2s cubic-bezier(.3,1.5,.5,1), background-color .2s; }
+  .q-cust-style:active { transform: scale(.94); }
+  .q-cust-style[aria-pressed="true"] { background: rgba(30, 86, 49, 0.14); color: #1E5631; }
+  html[data-theme="dark"] .q-cust-style[aria-pressed="true"] { background: rgba(134, 207, 160, 0.16); color: #86CFA0; }
+  .q-cust-icon { width: 58px; height: 58px; border-radius: 16px; position: relative; overflow: hidden; box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 4px 12px rgba(0,0,0,.18); }
+  .q-cust-icon.is-default { background: linear-gradient(160deg, #F4F1EC, #D8D2C8); }
+  .q-cust-icon.is-glass { background: linear-gradient(160deg, rgba(255,255,255,.75), rgba(255,255,255,.25)), linear-gradient(135deg, #56A8A0, #E2B678 55%, #CE8480); }
+  .q-cust-icon.is-tinted { background: linear-gradient(160deg, #3F8F5C, #1E5631); }
+  .q-cust-icon::after { content: ""; position: absolute; inset: 14px 12px auto auto; width: 22px; height: 22px; border-radius: 999px; background: #F5C04A; box-shadow: -10px 8px 0 4px rgba(255,255,255,.92); }
+  .q-cust-modes { display: inline-flex; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(120, 120, 128, 0.16); }
+  .q-cust-modes button { padding: 7px 18px; border-radius: 999px; font-weight: 800; font-size: 13px; min-height: 36px; }
+  .q-cust-modes button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.85); color: #1E1D1A; box-shadow: 0 1px 4px rgba(0,0,0,.15); }
+  html[data-theme="dark"] .q-cust-modes button[aria-pressed="true"] { background: rgba(255, 255, 255, 0.18); color: #fff; }
+
+  @media (prefers-reduced-transparency: reduce) {
+    html[data-style="glass"], html[data-style="tinted"] { --g-card: rgba(250, 248, 244, 0.94); --g-card-2: rgba(240, 236, 230, 0.9); }
+    html[data-style="glass"][data-theme="dark"], html[data-style="tinted"][data-theme="dark"] { --g-card: rgba(30, 31, 29, 0.95); --g-card-2: rgba(24, 25, 23, 0.9); }
+  }
+}

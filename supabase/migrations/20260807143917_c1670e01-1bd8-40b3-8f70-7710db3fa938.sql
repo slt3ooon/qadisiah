@@ -1,0 +1,1 @@
+DROP TRIGGER IF EXISTS on_grade_insert ON public.grade_records;

@@ -1,0 +1,73 @@
+.classroom-check-print {
+  display: none;
+}
+
+@page classroom-check-cards {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html:has(body > .classroom-check-print),
+  body:has(> .classroom-check-print) {
+    background: white !important;
+  }
+
+  body:has(> .classroom-check-print) > :not(.classroom-check-print) {
+    display: none !important;
+  }
+
+  .classroom-check-print {
+    display: block;
+    page: classroom-check-cards;
+    color: #19151d;
+    font: 11pt/1.5 Tahoma, Arial, sans-serif;
+  }
+
+  .classroom-check-print > header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12pt;
+    margin-bottom: 12pt;
+  }
+
+  .classroom-check-print h1,
+  .classroom-check-print h2 {
+    font-weight: 700;
+  }
+
+  .classroom-check-print h1 { font-size: 17pt; }
+  .classroom-check-print h2 { font-size: 13pt; }
+
+  .classroom-card-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6mm;
+  }
+
+  .classroom-exit-card,
+  .classroom-vote-card {
+    border: 1pt solid #3a3340;
+    border-radius: 6pt;
+    padding: 6mm;
+    break-inside: avoid;
+  }
+
+  .classroom-exit-card p { margin-top: 3mm; }
+  .classroom-exit-options { display: flex; flex-wrap: wrap; gap: 1mm 3mm; margin-top: 2mm; }
+  .classroom-exit-options li { white-space: nowrap; }
+  .classroom-writing-line { min-height: 7mm; border-bottom: .7pt solid #696470; }
+
+  .classroom-vote-card {
+    position: relative;
+    display: grid;
+    min-height: 63mm;
+    place-items: center;
+  }
+  .classroom-vote-card strong { font-size: 30pt; }
+  .classroom-vote-card span { position: absolute; font-size: 20pt; font-weight: 700; }
+  .classroom-vote-top { top: 3mm; }
+  .classroom-vote-right { right: 4mm; transform: rotate(90deg); }
+  .classroom-vote-bottom { bottom: 3mm; transform: rotate(180deg); }
+  .classroom-vote-left { left: 4mm; transform: rotate(-90deg); }
+}

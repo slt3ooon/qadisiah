@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <title>متوسطة القادسية بالخبر</title>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=Readex+Pro:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./glass.css">
+  <link rel="stylesheet" href="./tw.css">
+  <link rel="stylesheet" href="./assets/brand/brand.css">
+  <style>html, body { background: transparent !important; }</style>
+</head>
+<body>
+  <div id="brand-intro-splash" class="no-print" role="dialog" aria-label="المقدمة التعريفية لمتوسطة القادسية">
+    <!-- شريط علوي هادئ -->
+    <div class="relative z-20 flex items-center justify-between px-6 pt-5">
+      <span class="text-xs font-bold opacity-55">المملكة العربية السعودية</span>
+      <button type="button" onclick="finishBrandIntro()" class="px-3.5 py-1.5 rounded-full border border-current/25 text-xs font-extrabold opacity-75 hover:opacity-100 transition">
+        تخطّي المقدمة ←
+      </button>
+    </div>
+
+
+    <!-- أفق جبل طويق الشامخ الثابت (متناغم مع الأبيض الدافئ #EAE6E1) -->
+    <div class="tuwaiq-fixed-horizon" aria-hidden="true">
+      <svg viewBox="0 0 1440 280" preserveAspectRatio="none" class="h-[190px] sm:h-[240px] w-full">
+        <defs>
+          <linearGradient id="tuwaiqFar" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#DDD6CB" stop-opacity="0.72"/>
+            <stop offset="100%" stop-color="#EAE6E1" stop-opacity="0.1"/>
+          </linearGradient>
+          <linearGradient id="tuwaiqMain" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#D2C8B9"/>
+            <stop offset="55%" stop-color="#DFD8CC"/>
+            <stop offset="100%" stop-color="#E6E0D6"/>
+          </linearGradient>
+          <linearGradient id="tuwaiqRidgeGold" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#B88424" stop-opacity="0.15"/>
+            <stop offset="45%" stop-color="#B88424" stop-opacity="0.55"/>
+            <stop offset="100%" stop-color="#1E5631" stop-opacity="0.35"/>
+          </linearGradient>
+        </defs>
+        <!-- الطبقة الخلفية الهادئة لهضبة طويق -->
+        <path d="M0,190 L160,152 L285,158 L410,118 L575,118 L660,148 L820,136 L980,96 L1165,98 L1270,138 L1440,124 L1440,280 L0,280 Z" fill="url(#tuwaiqFar)"/>
+        <!-- حافة جبل طويق المعمارية المميزة (الجرف الصخري المستقيم) -->
+        <path d="M0,228 L120,204 L260,208 L390,158 L610,152 L715,186 L865,168 L1020,124 L1215,126 L1335,176 L1440,166 L1440,280 L0,280 Z" fill="url(#tuwaiqMain)"/>
+        <!-- خط الضوء الذهبي الهادئ على قمة طويق -->
+        <path d="M390,158 L610,152 L715,186 L865,168 L1020,124 L1215,126" fill="none" stroke="url(#tuwaiqRidgeGold)" stroke-width="2.5" stroke-linecap="round"/>
+        <!-- تفاصيل تضاريس ناعمة -->
+        <path d="M430,156 L455,215 M565,154 L590,225 M1055,125 L1085,205 M1175,126 L1205,210" stroke="#C5B9A7" stroke-width="1.2" opacity="0.45"/>
+      </svg>
+    </div>
+    <!-- مسرح المشاهد المتتابعة -->
+    <div class="relative flex-1 w-full">
+      <!-- المشهد ١: شعار وزارة التعليم + اسم الوزارة + اسم المدرسة -->
+      <div id="intro-stage-1" class="intro-stage-layer stage-active text-center space-y-4">
+        <div id="intro-moe-logo" class="w-28 sm:w-32 mx-auto bg-white/95 rounded-2xl p-2.5 shadow-xl border border-[#E3B354]/40"></div>
+        <div class="space-y-1">
+          <div class="text-xs sm:text-sm font-bold opacity-75">وزارة التعليم • الإدارة العامة للتعليم بالمنطقة الشرقية</div>
+          <h1 class="text-2xl sm:text-4xl font-black tracking-tight pt-1">متوسطة القادسية</h1>
+        </div>
+        <div class="pt-2 text-xs sm:text-sm font-extrabold text-[#C88A1E]">إعداد وتطوير: المعلم سلطان مدخلي</div>
+      </div>
+
+      <!-- المشهد ٢: الكلمة العربية الواحدة المتصلة (سلطان ← تبسيط ← تطبيق ← سلطان) مع تلوين حرف الطاء فقط -->
+      <div id="intro-stage-2" class="intro-stage-layer text-center space-y-3">
+        <div id="intro-morph-caption" class="text-xs font-bold opacity-60 tracking-wide">إعداد وتطوير</div>
+        <div id="intro-unified-word" class="intro-unified-word text-5xl sm:text-7xl" dir="rtl" aria-live="polite">سل<span class="taa-gold">ط</span>ان</div>
+        <div id="intro-morph-sub" class="text-xs sm:text-sm font-semibold opacity-70">المعلم سلطان عمر أحمد مدخلي</div>
+      </div>
+
+      <!-- المشهد ٣: إعلان أيقونة التطبيق لحرف الطاء الفني وانزلاق الاسم بجانبه -->
+      <div id="intro-stage-3" class="intro-stage-layer text-center">
+        <div id="stinger-lockup" class="stinger-lockup">
+          <div class="taa-app-icon shrink-0" aria-label="أيقونة تطبيق حرف الطاء">
+            <svg class="w-12 h-12" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <!-- القاعدة الهندسية السفلية لحرف الطاء -->
+              <rect x="14" y="68" width="72" height="11" rx="3" fill="#FFFFFF"/>
+              <!-- قوس الطاء الانسيابي دون صعدة (متناسق مع أيقونة التطبيق) -->
+              <path d="M14 52 C28 66, 54 64, 68 50 C76 42, 86 46, 86 58 L86 68 L74 68 C74 59, 68 57, 59 61 C44 67, 24 67, 14 58 Z" fill="#FFFFFF"/>
+              <!-- لمسة ذهبية متوازنة فوق القوس -->
+              <path d="M16 34 C30 46, 48 46, 58 39 C46 50, 26 50, 16 41 Z" fill="#D4A853"/>
+              <circle cx="60" cy="31" r="10.5" fill="#D4A853"/>
+            </svg>
+          </div>
+          <div class="stinger-text-reveal text-right">
+            <div class="text-2xl sm:text-3xl font-black tracking-tight" dir="rtl">سل<span class="taa-gold">ط</span>ان مدخلي</div>
+            <div class="text-xs sm:text-sm font-semibold opacity-80 mt-1" dir="rtl">تبسي<span class="taa-gold">ط</span> • ت<span class="taa-gold">ط</span>بيق • متوسطة القادسية</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- تذييل الحقوق الثابت في الأسفل -->
+    <div class="relative z-20 text-center pb-6 px-4 space-y-0.5">
+      <div class="text-xs font-extrabold opacity-85">جميع الحقوق محفوظة © المعلم سلطان مدخلي</div>
+      <div class="text-[11px] font-semibold opacity-60">متوسطة القادسية — وزارة التعليم</div>
+    </div>
+  </div>
+  <div id="about-faq-modal" role="dialog" aria-modal="true" aria-labelledby="about-faq-title" class="no-print hidden fixed inset-0 z-[57] flex items-center justify-center p-4 bg-navy-950/80 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-5 sm:p-6 shadow-2xl border-2 border-moe-200 space-y-4 animate-in max-h-[88vh] overflow-y-auto nice-scroll">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div>
+          <h3 id="about-faq-title" class="text-base sm:text-lg font-black text-navy-900"> عن متوسطة القادسية</h3>
+          <p class="text-xs text-slate-600 font-semibold">مبادرة رقمية تعليمية بإشراف وإعداد أ. سلطان عمر أحمد مدخلي</p>
+        </div>
+        <button type="button" aria-label="إغلاق النافذة" onclick="closeAboutFaqModal()" class="min-w-[44px] min-h-[44px] rounded-full bg-slate-100 hover:bg-rose-100 text-slate-700 font-bold text-sm flex items-center justify-center">✕</button>
+      </div>
+
+      <div class="grid grid-cols-2 gap-1.5 bg-slate-100 p-1 rounded-2xl">
+        <button id="af-tab-about" type="button" onclick="switchAboutFaqTab('about')" class="py-2 rounded-xl text-xs font-black bg-moe-600 text-white shadow-sm transition"> قصتنا ورسالتنا</button>
+        <button id="af-tab-faq" type="button" onclick="switchAboutFaqTab('faq')" class="py-2 rounded-xl text-xs font-bold text-slate-600 hover:text-navy-900 transition"> الأسئلة الشائعة</button>
+      </div>
+
+      <!-- قسم من نحن -->
+      <div id="af-panel-about" class="space-y-4 text-right">
+        <div class="rounded-2xl bg-moe-50/70 border border-moe-200 p-4 space-y-2">
+          <h4 class="text-sm font-black text-moe-800">لماذا أُنشئت متوسطة القادسية؟</h4>
+          <p class="text-xs sm:text-sm text-slate-700 leading-relaxed">
+            بدأت الفكرة من واقع الميدان التعليمي اليومي في <strong>متوسطة القادسية</strong> (الإدارة العامة للتعليم بالمنطقة الشرقية): تشتّت ملفات الإنجاز، وتقارير الأنشطة، وجداول الحصص، وحضور الفصول، وتوزيع حصص الانتظار بين أوراق وملفات متفرقة. فصُمّمت هذه المنصة لتكون مساحة عمل موحّدة، سريعة، وواضحة تخدم المعلم والإدارة معاً بروح الفريق وبأقل جهد ممكن.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+          <div class="rounded-2xl bg-gold-50 border border-gold-200 p-3 space-y-1">
+            <div class="text-xs font-black text-navy-900"> رسالتنا</div>
+            <p class="text-xs text-slate-700 leading-relaxed">تمكين المعلم والإداري من توثيق إنجازه وإدارة يومه الدراسي بدقة وسلاسة خلال دقائق.</p>
+          </div>
+          <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-3 space-y-1">
+            <div class="text-xs font-black text-emerald-900"> قيمنا الأساسية</div>
+            <p class="text-xs text-slate-700 leading-relaxed">البساطة في الاستخدام، العدالة في التوزيع، والخصوصية الكاملة لكل منسوب.</p>
+          </div>
+          <div class="rounded-2xl bg-sky-50 border border-sky-200 p-3 space-y-1">
+            <div class="text-xs font-black text-sky-900"> نطاق المدرسة</div>
+            <p class="text-xs text-slate-700 leading-relaxed">32 منسوباً، و13 فصلاً دراسياً (أول 1–5، ثاني 1–4، ثالث 1–4) بتقارير A4 رسمية.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- قسم الأسئلة الشائعة -->
+      <div id="af-panel-faq" class="hidden space-y-2.5 text-right">
+        <details open class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <summary class="text-xs sm:text-sm font-black text-navy-900 cursor-pointer">١. كيف أغيّر رمزي التعريفي أو أستعيده إذا نسيته؟</summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-2">عند أول دخول بالرمز الأولي (6 أرقام الذي تسلّمه من المدرسة) ستطلب المنصة منك تلقائياً تعيين رمز شخصي جديد يُحفظ مشفّراً بـ SHA-256. وفي حال نسيانه اضغط «نسيت الرمز التعريفي؟» في شاشة الدخول للتحقق بآخر 4 أرقام من جوالك أو التواصل مع أ. سلطان عبر واتساب.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <summary class="text-xs sm:text-sm font-black text-navy-900 cursor-pointer">٢. ما الفرق بين حساب المعلم وحساب الإدارة؟</summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-2">حساب المعلم يعرض له أدواته الخاصة فقط (ملف الإنجاز، تقارير الأنشطة، جدوله، حضور كل حصة للـ 13 فصلاً، التقويم والرواتب)، بينما تختص الإدارة والوكيل والموجهون بأقسام الغياب العام والانتظار والاستئذان وشؤون الطلاب ودليل الجوالات.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <summary class="text-xs sm:text-sm font-black text-navy-900 cursor-pointer">٣. أين تُحفظ بياناتي؟ وهل تضيع عند تحديث الصفحة؟</summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-2">تُحفظ بياناتك على جهازك، وتُزامن بيانات المدرسة المشتركة مع حساب المدرسة السحابي المحمي (برمزك الشخصي) لتصلك من أي جهاز. أرقام الجوالات تبقى على جهازك فقط. ويُفضّل أخذ نسخة احتياطية دورياً من «حسابي والخصوصية».</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <summary class="text-xs sm:text-sm font-black text-navy-900 cursor-pointer">٤. كيف أطبع ملف الإنجاز أو تقرير النشاط أو كشف الحصة على ورق A4؟</summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-2">كل قسم يحتوي على زر «طباعة A4 رسمية» يجهّز ترويسة وزارة التعليم وإدارة تعليم المنطقة الشرقية وجداول التوقيع تلقائياً، وتُفرَّغ ورقة الطباعة تلقائياً بعد الانتهاء حفاظاً على الخصوصية.</p>
+        </details>
+        <details class="rounded-2xl border border-slate-200 bg-slate-50/70 p-3.5">
+          <summary class="text-xs sm:text-sm font-black text-navy-900 cursor-pointer">٥. كيف أتنقل بسرعة بين الأقسام على الجوال أو الكمبيوتر؟</summary>
+          <p class="text-xs text-slate-600 leading-relaxed mt-2">استخدم الشريط السفلي: الرئيسية وأهم ثلاثة أقسام لدورك، وزر «المزيد» يعرض كل الأقسام مرتبة في مجموعات.</p>
+        </details>
+      </div>
+
+      <div class="pt-2 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+        <span class="text-xs font-bold text-slate-600">لديك اقتراح أو استفسار آخر؟</span>
+        <button type="button" onclick="closeAboutFaqModal(); openSupportWhatsApp('استفسار من نافذة عن المنصة والأسئلة الشائعة')" class="px-4 py-2 rounded-xl bg-wa-600 hover:bg-wa-700 text-white font-extrabold text-xs shadow-sm transition">
+           تواصل مع أ. سلطان واتساب
+        </button>
+      </div>
+    </div>
+  </div>
+  <script src="./panels.js"></script>
+  <script src="./brand.js"></script>
+</body>
+</html>

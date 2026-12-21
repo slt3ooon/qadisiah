@@ -1,0 +1,46 @@
+project_id = "omhmexgifallufywekac"
+
+[functions.student-login]
+verify_jwt = false
+
+[functions.verify-page-password]
+verify_jwt = false
+
+[functions.student-set-password]
+verify_jwt = true
+
+[functions.validate-teacher-invite]
+verify_jwt = false
+
+[functions.register-school]
+verify_jwt = false
+
+[functions.register-teacher]
+verify_jwt = false
+
+[functions.set-invite-password]
+verify_jwt = true
+
+[functions.admin-bootstrap]
+verify_jwt = true
+
+[functions.admin-school-management]
+verify_jwt = true
+
+[functions.reset-user-password]
+verify_jwt = true
+
+[functions.student-push]
+verify_jwt = false
+
+[functions.school-learning-ai]
+verify_jwt = false
+
+[functions.ai-advisor]
+verify_jwt = true
+
+[functions.qadisiyah-staff-account]
+verify_jwt = false
+
+[functions.qadisiyah-legacy-staff-login]
+verify_jwt = false

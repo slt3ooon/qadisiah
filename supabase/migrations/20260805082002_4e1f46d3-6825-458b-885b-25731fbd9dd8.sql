@@ -1,0 +1,1 @@
+ALTER TABLE public.grade_components ADD COLUMN IF NOT EXISTS subjects text[];

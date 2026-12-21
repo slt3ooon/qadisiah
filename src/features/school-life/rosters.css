@@ -1,0 +1,83 @@
+.q-classes, .daily-students, .q-roster {
+  display: grid; gap: .85rem; grid-template-columns: repeat(auto-fit,minmax(min(100%,17.5rem),1fr));
+}
+.q-classes { grid-template-columns: repeat(auto-fill,minmax(min(100%,14rem),1fr)) }
+.q-class, .q-roster > li, .daily-student {
+  border-radius:1.4rem; box-shadow:var(--surface-shadow); padding:1rem;
+  background:hsl(var(--card)); border:1px solid hsl(var(--border)/.65); min-width:0;
+}
+.q-class {
+  display:flex; position:relative; flex-direction:column; align-items:center; justify-content:center;
+  gap:.35rem; padding:1rem 3rem 1rem .65rem; min-height:9rem;
+  color:hsl(var(--muted-foreground)); overflow:hidden;
+}
+.q-class strong {font-size:1.14rem; line-height:1.4;color:var(--action-blue)}
+.q-ring-row {display:flex;align-items:center;gap:.4rem;font-size:.8rem}
+.q-ring { position:relative;display:grid; place-items:center; width:2.95rem; height:2.95rem; font-size:.7rem; font-weight:700; color:var(--action-blue) }
+.q-ring svg { position:absolute;inset:0; transform:rotate(-90deg);fill:none;stroke-width:3;stroke-linecap:round }
+.q-door {
+  position:absolute; right:-.88rem; bottom:-.5rem; width:3.5rem; height:82%; border-radius: .95rem .95rem 0 0;
+  background:linear-gradient(105deg,#74abed,#bbdfff);border:5px solid #bde1ff;
+  box-shadow:inset 2px 3px 6px #3061a575, -2px -1px 2px #6cb6ff4a;
+  transform-origin:right;
+}
+.q-door span {position:absolute; inset:16% 16% 52%;display:block;border-radius:.35rem;background:white;box-shadow:0 1px 4px #30599554}
+.q-door span::after, .q-door span::before {content:"";position:absolute;inset:0 44%; background:#8cbced}
+.q-door span::before {inset:44% 0}
+.q-door::before {content:""; position:absolute; top:59%; left:10%; width:11px; height:11px; border-radius:50%;background:linear-gradient(135deg,#fff,#d9ecff); box-shadow:-1px 3px 5px #234d8b7a}
+.q-avatar {display:grid;place-items:center;flex-shrink:0;width:2.9rem;height:2.9rem;font-size:1.1rem;font-weight:700;border-radius:50%;color:#584985;background:linear-gradient(140deg,#f0ebff,#dfd8fc);border:2px solid hsl(var(--card));box-shadow:0 0 0 1px hsl(var(--border))}
+:is(.q-roster,.daily-students)>:nth-child(3n+2) .q-avatar {color:#155977;background:linear-gradient(140deg,#e5f3ff,#afddfd)}
+:is(.q-roster,.daily-students)>:nth-child(3n+3) .q-avatar {color:#196955;background:linear-gradient(140deg,#e0faf6,#c1e9db)}
+.q-choices { display:flex; align-items:center;justify-content:space-evenly; gap:.25rem }
+.q-choice {
+  flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:.25rem;
+  font-size:.81rem; font-weight:600; min-width:0; border-radius:1rem; padding:.2rem 0;
+  --mark:#15835d;
+}
+.q-choice[data-mark=late] {--mark:#ab5a08}
+.q-choice[data-mark=absent] {--mark:#cc375a}
+.q-choice[data-mark=excused] {--mark:#3163cc}
+.q-choice-icon {
+  width:2.85rem; height:2.85rem; display:grid; place-items:center; border-radius:50%;
+  background:color-mix(in srgb,var(--mark) 11%,hsl(var(--card)));color:var(--mark);
+  transition:background .18s,scale .2s var(--spring),box-shadow .18s,color .18s;
+}
+.dark .q-choice:not([aria-pressed=true]) .q-choice-icon {color:color-mix(in srgb,var(--mark) 45%,white)}
+.q-choice[aria-pressed=true] .q-choice-icon {
+  background:var(--mark);color:white;box-shadow:0 4px 10px -4px var(--mark);
+}
+.q-choice:disabled {opacity:.72; cursor:default}
+.q-choice[aria-pressed=true] {font-weight:800}
+.q-choice[aria-pressed=true] .q-choice-icon::after {content:"";position:absolute; width:2.55rem;height:2.55rem;border-radius:50%;border:1px solid #ffffff66}
+.daily-students {background:hsl(var(--background))}
+@media(max-width:639px) {
+  [data-qadisiyah] .q-card.q-attendance {box-shadow:none;border:0;background:transparent}
+  .q-attendance .q-attendance-head {padding:0 0 .9rem}
+  .q-attendance .q-attendance-head > div {gap:.65rem}
+  .q-attendance .q-attendance-head input {background:hsl(var(--card)); border:0; height:2.8rem}
+  .q-attendance .daily-students {padding:.2rem 0 7rem;gap:.85rem}
+  .daily-student {scroll-margin-block:5rem 10rem}
+  .q-classes {grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
+  .q-class {padding:.9rem 2.15rem .9rem .3rem; min-height:8rem; border-radius:1.15rem}
+  .q-class strong {font-size:clamp(.81rem,3.65vw,1rem);text-wrap:balance}
+  .q-door {width:2.75rem;right:-.96rem}
+  .q-ring-row {font-size:.7rem;gap:.2rem}
+  .q-ring {width:2.6rem;height:2.6rem;font-size:.61rem}
+  .q-teacher-banner > .gradient-hero {padding:.85rem}
+  .q-teacher-banner > .gradient-hero > .relative {gap:.5rem}
+  .q-teacher-banner > .gradient-hero > .relative > div:first-child {gap:.65rem}
+  .q-teacher-banner .h-16 {width:2.75rem;height:2.75rem}
+  .q-teacher-banner h1 {font-size:1.18rem}
+  .q-teacher-banner .self-start {align-self:stretch;gap:.45rem}
+  .q-teacher-banner .self-start > div {flex:1; padding:.2rem; flex-direction:row; justify-content:center;gap:.35rem}
+  .q-teacher-banner .self-start p {font-size:.78rem; color:white;margin:0}
+  .q-teacher-banner .self-start p:first-child {font-size:1rem}
+  .daily-student {padding:.85rem}
+}
+@media(max-width:360px) {
+  .q-class {padding-inline-start:1.7rem}
+  .q-ring-row {flex-direction:column}
+  .q-door {right:-1.35rem}
+  .q-choice-icon {width:2.4rem;height:2.4rem}
+  .q-choice[aria-pressed=true] .q-choice-icon::after {width:2.1rem;height:2.1rem}
+}

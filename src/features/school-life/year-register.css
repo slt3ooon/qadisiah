@@ -1,0 +1,33 @@
+.q-year-table {
+  width:100%; table-layout:fixed; border-collapse:collapse; text-align:center;
+  font-size:.875rem; line-height:1.7; overflow-wrap:anywhere;
+}
+.q-year-table :is(th,td) { padding:.45rem .3rem; border:1px solid hsl(var(--border)) }
+.q-year-table thead { background:hsl(var(--muted)) }
+.q-year-table thead th:first-child { width:4% }
+.q-year-table thead th:nth-child(2) { width:21% }
+.q-year-table thead th:last-child { width:13% }
+.q-year-table tbody th { text-align:start }
+.q-register-print { display:none }
+@media screen and (min-width:1024px) {
+  .q-class-dialog.q-register[role=dialog] { width:min(95vw,70rem); max-width:70rem }
+  .q-year-table thead { position:sticky; top:-1.4rem }
+  .q-year-table tbody tr:hover { background:hsl(var(--primary)/.08) }
+}
+@page year-register { size:A4 landscape; margin:12mm }
+@media print {
+  body:has(> .q-register-print) > :not(.q-register-print) { display:none!important }
+  html:has(.q-register-print),body:has(> .q-register-print) { background:white!important; height:auto!important; overflow:visible!important }
+  .q-register-print {
+    display:block; page:year-register; font:11pt/1.6 Tahoma,Arial,sans-serif; color:#241933;
+    --border:259 12% 69%; --muted:251 30% 94%;
+  }
+  .q-register-print header { display:flex; align-items:center; gap:4mm; padding-bottom:3mm; border-bottom:2px solid #574092 }
+  .q-register-print header div:last-child { margin-inline-start:auto; text-align:end }
+  .q-register-print h1 { font-weight:800; font-size:17pt }
+  .q-register-print > p { margin-block:2mm }
+  .q-register-print .q-year-table { font-size:10pt }
+  .q-register-print thead { display:table-header-group }
+  .q-register-print tr { break-inside:avoid }
+  .q-register-print :is(th,td) { padding:1.4mm }
+}

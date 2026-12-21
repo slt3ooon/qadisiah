@@ -1,0 +1,18 @@
+{
+  "id": "/qadisiyah",
+  "name": "متوسطة القادسية بالخبر",
+  "short_name": "القادسية",
+  "description": "بوابة متوسطة القادسية بالخبر للطلاب والمعلمين والإدارة وأولياء الأمور",
+  "lang": "ar",
+  "dir": "rtl",
+  "start_url": "/qadisiyah",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#fbf7f2",
+  "theme_color": "#382f42",
+  "icons": [
+    { "src": "/qadisiyah/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/qadisiyah/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/qadisiyah/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,73 @@
+@font-face {
+  font-family: "Baloo Bhaijaan 2";
+  src: url("/qadisiyah/baloo-ar.woff2") format("woff2");
+  font-weight: 400 800;
+  font-display: swap;
+}
+
+:root.dark[data-qadisiyah] :is(input[type="date"],input[type="time"],input[type="datetime-local"],input[type="month"]) {
+  color-scheme: dark;
+}
+
+:root[data-qadisiyah] {
+  --background: 33 53% 97%;
+  --foreground: 268 17% 22%;
+  --card: 33 58% 99%;
+  --card-foreground: 268 17% 22%;
+  --popover: 33 58% 99%;
+  --popover-foreground: 268 17% 22%;
+  --primary: 252 23% 43%;
+  --primary-foreground: 33 58% 99%;
+  --secondary: 33 52% 88%;
+  --secondary-foreground: 268 17% 22%;
+  --muted: 257 28% 92%;
+  --muted-foreground: 263 15% 37%;
+  --accent: 316 37% 26%;
+  --accent-foreground: 33 58% 99%;
+  --border: 254 21% 78%;
+  --input: 254 21% 78%;
+  --ring: 252 23% 43%;
+  --sidebar-background: 268 17% 22%;
+  --sidebar-foreground: 33 53% 95%;
+  --sidebar-primary: 253 30% 77%;
+  --sidebar-primary-foreground: 268 17% 22%;
+  --sidebar-accent: 252 23% 43%;
+  --sidebar-accent-foreground: 33 53% 97%;
+  --sidebar-border: 254 15% 38%;
+  --sidebar-ring: 253 30% 77%;
+  --school-heading-font: "Baloo Bhaijaan 2", Tahoma, sans-serif;
+}
+
+:root.dark[data-qadisiyah] {
+  --background: 272 19% 13%;
+  --foreground: 30 37% 94%;
+  --card: 271 19% 18%;
+  --card-foreground: 30 37% 94%;
+  --popover: 271 19% 18%;
+  --popover-foreground: 30 37% 94%;
+  --primary: 253 37% 79%;
+  --primary-foreground: 272 19% 13%;
+  --secondary: 267 22% 24%;
+  --secondary-foreground: 30 37% 94%;
+  --muted: 267 19% 22%;
+  --muted-foreground: 256 20% 77%;
+  --accent: 316 30% 74%;
+  --accent-foreground: 316 38% 16%;
+  --border: 261 18% 38%;
+  --input: 261 18% 38%;
+  --ring: 253 37% 79%;
+}
+
+[data-qadisiyah] :is(h1, h2, h3, .school-brand-title) {
+  font-family: var(--school-heading-font);
+}
+
+.qadisiyah-mark {
+  background: #f2e2d1;
+  border-radius: 0.8rem;
+  padding: 0.35em;
+}
+
+.school-life-main {
+  padding-bottom: max(6rem, calc(4rem + env(safe-area-inset-bottom)));
+}

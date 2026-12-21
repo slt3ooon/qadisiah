@@ -1,0 +1,73 @@
+@keyframes q-arrive {
+  from { opacity:0; translate:0 10px }
+  to { opacity:1; translate:0 0 }
+}
+@keyframes q-press {
+  0% {scale:.85}
+  58% {scale:1.07}
+  100% {scale:1}
+}
+@keyframes q-draw {from {stroke-dashoffset:24} to {stroke-dashoffset:0}}
+@keyframes q-switch {0% {scale:1} 40% {scale:1.18 .9} 100% {scale:1}}
+@keyframes q-cloud {from {translate:-7px 0} to {translate:8px 1px}}
+@keyframes q-scene {from {opacity:0; translate:0 1rem;scale:.94} to {opacity:1;translate:0;scale:1}}
+@keyframes q-score {from {transform:scaleX(0)} to {transform:scaleX(1)}}
+@keyframes q-ring {from {stroke-dashoffset:100}}
+@keyframes q-page {from {opacity:.45} to {opacity:1}}
+@keyframes q-focus {from {box-shadow:0 0 0 0 hsl(var(--primary)/.18)} to {box-shadow:0 0 0 6px transparent}}
+@media screen and (prefers-reduced-motion:no-preference) {
+  /* Enter on mount without changing route keys, focus or form state. */
+  [data-qadisiyah] :where(#root > div:not([role],[data-radix-popper-content-wrapper]),[role=tabpanel], .container) {
+    animation:q-page .23s ease-out;
+  }
+  [data-qadisiyah] :where(main, [role=alert], [role=status], details[open] > :not(summary), .q-arrive) {
+    animation:q-arrive .32s cubic-bezier(.18,.76,.32,1) backwards;
+  }
+  [data-qadisiyah] :where(.portal-link,.q-class,.q-roster > li,.daily-student,[aria-label="خدمات المدرسة"] a) {
+    animation:q-arrive .36s cubic-bezier(.16,.81,.3,1) backwards;
+    animation-delay:calc(var(--step,0) * 38ms);
+  }
+  :is(.portal-roles,.q-roster,.daily-students,.q-classes,[aria-label="روابط الطالب"],[aria-label="خدمات المدرسة"]) > :nth-child(2) {--step:1}
+  :is(.portal-roles,.q-roster,.daily-students,.q-classes,[aria-label="روابط الطالب"],[aria-label="خدمات المدرسة"]) > :nth-child(3) {--step:2}
+  :is(.portal-roles,.q-roster,.daily-students,.q-classes,[aria-label="روابط الطالب"],[aria-label="خدمات المدرسة"]) > :nth-child(4) {--step:3}
+  :is(.portal-roles,.q-roster,.daily-students,.q-classes,[aria-label="روابط الطالب"],[aria-label="خدمات المدرسة"]) > :nth-child(n+5) {--step:4}
+  .school-scene {animation:q-scene .65s var(--spring) backwards;transform-origin:50% 90%}
+  .scene-wind {animation:q-cloud 4s ease-in-out 2 alternate}
+  [data-qadisiyah] :where(button,a,[role=button],summary) {
+    transition:color .16s, background-color .18s, box-shadow .22s, border-color .18s, scale .23s var(--spring), translate .2s;
+    -webkit-tap-highlight-color:transparent;
+  }
+  [data-qadisiyah] :where(button:enabled,a[href],summary):not([role=switch]):active {scale:.96}
+  [data-qadisiyah] :where(input,select,textarea) {transition: border-color .16s,box-shadow .18s,background-color .18s}
+  [data-qadisiyah] :is(input:not([type=checkbox],[type=radio],[type=range]),textarea,select):focus-visible {animation:q-focus .38s ease-out}
+  [data-qadisiyah] :is(button,a):is(:hover,:focus-visible) > :is(.lucide-arrow-left,.lucide-chevron-left) {translate:-2px 0}
+  [data-qadisiyah] :is(button,a):is(:hover,:focus-visible) > :is(.lucide-arrow-right,.lucide-chevron-right) {translate:2px 0}
+  [data-qadisiyah] :where(button,a) > svg {transition:translate .22s var(--spring),transform .22s var(--spring)}
+  [data-qadisiyah] :is(button,a):active > svg:not(.animate-spin) {scale:.9}
+  [data-qadisiyah] tbody tr {transition:background-color .18s}
+  [data-qadisiyah] tbody tr:focus-within {background-color:hsl(var(--primary)/.075)}
+  [data-qadisiyah] :where([role=checkbox][data-state=checked], [role=radio][data-state=checked], [role=tab][aria-selected=true] svg, [aria-pressed=true] svg:not(.spin), nav [aria-current] svg, .q-pop) {
+    animation:q-press .32s ease-out;
+  }
+  [data-qadisiyah] :where([role=checkbox][data-state=checked],.q-choice[aria-pressed=true]) .lucide-check path {
+    stroke-dasharray:24;animation:q-draw .28s ease-out;
+  }
+  [data-qadisiyah] [data-school-switch] > span[data-state=checked] {animation:q-switch .26s ease-out}
+  [data-qadisiyah] :is(.portal-next,.portal-badge, .q-door, [aria-label="خدمات المدرسة"] svg) {transition:transform .35s var(--spring)}
+  .q-score-bar {transform-origin:right;animation:q-score .48s cubic-bezier(.16,.8,.3,1) backwards}
+  .q-ring circle:last-child {animation:q-ring .75s cubic-bezier(.16,.8,.3,1) backwards}
+  @media (hover:hover) {
+    [data-qadisiyah] :is(.portal-link,.q-class):hover {translate:0 -4px; box-shadow:0 14px 32px -12px #42388238; border-color:hsl(var(--primary)/.22)}
+    .portal-link:hover .portal-badge {transform:rotate(-6deg) scale(1.08)}
+    .portal-link:hover .portal-next {transform:translateX(-5px)}
+    .q-class:hover .q-door {transform:perspective(160px) rotateY(-24deg)}
+    [data-qadisiyah] [aria-label="خدمات المدرسة"] a:hover svg {transform:translateY(-2px) scale(1.09)}
+    [data-qadisiyah] :where(.q-choice:hover .q-choice-icon) {scale:1.07}
+  }
+}
+@media (prefers-reduced-motion:reduce) {
+  [data-qadisiyah] *,[data-qadisiyah] *::before,[data-qadisiyah] *::after {
+    animation-duration:.01ms!important; animation-delay:0s!important;animation-iteration-count:1!important;
+    transition-duration:.01ms!important;scroll-behavior:auto!important;
+  }
+}

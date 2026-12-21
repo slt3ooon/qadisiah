@@ -1,0 +1,26 @@
+.portfolio-print { display:none }
+@page portfolio-sheet {
+  size:A4 portrait;
+  margin:15mm;
+}
+@media print {
+  body:has(> .portfolio-print) > :not(.portfolio-print) { display:none !important }
+  html:has(.portfolio-print), body:has(> .portfolio-print) { background:white !important }
+  .portfolio-print {
+    page:portfolio-sheet;
+    display:block;
+    color:#25182f;
+    font:11pt/1.65 Tahoma,Arial,sans-serif;
+    overflow-wrap:anywhere;
+  }
+  .portfolio-print header { display:flex; align-items:center; gap:5mm; border-bottom:2pt solid #623e76; padding-bottom:4mm }
+  .portfolio-print header div:last-child { margin-inline-start:auto; text-align:end }
+  .portfolio-print h1 { font-size:18pt; font-weight:bold }
+  .portfolio-print h2 { font-size:14pt; font-weight:bold; color:#56306f; margin:5mm 0 2mm; break-after:avoid }
+  .portfolio-print table { width:100%; border-collapse:collapse }
+  .portfolio-print th, .portfolio-print td { text-align:right; padding:1mm 3mm; border:1px solid #cec6d5 }
+  .portfolio-print th { background:#efeaf4 }
+  .portfolio-print section { border-top:1px solid #cec6d5; padding:3mm 0; break-inside:avoid }
+  .portfolio-print h3 { font-size:12pt; font-weight:bold; break-after:avoid }
+  .portfolio-print p { white-space:pre-wrap; orphans:3; widows:3 }
+}

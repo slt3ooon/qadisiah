@@ -1,0 +1,1 @@
+REVOKE EXECUTE ON FUNCTION public.validate_conversation_creation(uuid, uuid, text) FROM anon;

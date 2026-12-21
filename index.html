@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <!-- school-head:start -->
+    <title>كشوفي - نظام الكشوف المدرسية وحوسبة الغياب الذكي</title>
+    <meta name="description" content="نظام كشوفي - منصة رقمية متكاملة لإدارة الكشوف المدرسية، حوسبة غياب وحضور الطلاب، ورصد الدرجات للمعلمين والمدارس" />
+    <meta name="keywords" content="كشوفي, نظام كشوفي, حوسبة الغياب, حوسبة غياب الطلاب, الغياب المدرسي, تحضير الطلاب, الكشوف المدرسية, الكشوف الرقمية المدرسية, متابعة الحضور والغياب, كشوف الدرجات, منصة كشوفي" />
+    <meta name="author" content="كشوفي" />
+    <meta name="robots" content="index, follow" />
+    <meta name="google-site-verification" content="Ra-dO8BT9Rtdr7rOOwgGvdgd7KoS3SH6Vdx_DMx2v-g" />
+    <link rel="icon" href="/favicon.png" type="image/png" />
+    <link rel="apple-touch-icon" href="/logo.png" />
+
+    <!-- Open Graph / Facebook / WhatsApp -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://kashoufi.com/" />
+    <meta property="og:site_name" content="كشوفي" />
+    <meta property="og:title" content="كشوفي - نظام الكشوف المدرسية وحوسبة الغياب الذكي" />
+    <meta property="og:description" content="منصة رقمية متكاملة لإدارة الكشوف المدرسية وحوسبة غياب الطلاب ورصد الدرجات للمعلمين والمدارس" />
+    <meta property="og:image" content="https://kashoufi.com/logo.png" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content="https://kashoufi.com/" />
+    <meta name="twitter:title" content="كشوفي - نظام الكشوف المدرسية وحوسبة الغياب الذكي" />
+    <meta name="twitter:description" content="منصة رقمية متكاملة لإدارة الكشوف المدرسية وحوسبة غياب الطلاب ورصد الدرجات للمعلمين والمدارس" />
+    <meta name="twitter:image" content="https://kashoufi.com/logo.png" />
+
+    <!-- Structured Data (Schema.org) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "كشوفي",
+        "alternateName": ["نظام كشوفي", "كشوفي المدرسية", "كشوفي لحوسبة الغياب"],
+        "url": "https://kashoufi.com",
+        "description": "منصة رقمية متكاملة لإدارة كشوف الحضور والغياب وحوسبة غياب الطلاب ورصد الدرجات للمعلمين والمدارس",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "All",
+        "inLanguage": "ar"
+      }
+    </script>
+    <link rel="manifest" href="/manifest.json" />
+    <meta name="theme-color" content="#3b82f6" />
+    <!-- school-head:end -->
+    <!-- Official Cloudflare Turnstile Library -->
+    <script id="cf-turnstile-script" src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit" async defer></script>
+  </head>
+
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function() {
+          navigator.serviceWorker.register('/sw.js').then(function(reg) {
+            console.log('Kashofi Scoped Service Worker registered successfully:', reg.scope);
+          }).catch(function(err) {
+            console.warn('Service Worker registration failed:', err);
+          });
+        });
+      }
+    </script>
+  </body>
+</html>

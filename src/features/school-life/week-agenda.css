@@ -1,0 +1,73 @@
+.school-timetable-print {
+  display: none;
+}
+
+@page school-week {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  html:has(body > .school-timetable-print),
+  body:has(> .school-timetable-print) {
+    background: white !important;
+  }
+
+  body:has(> .school-timetable-print) > :not(.school-timetable-print) {
+    display: none !important;
+  }
+
+  .school-timetable-print {
+    display: block;
+    page: school-week;
+    color: #19151d;
+    background: white;
+    font: 11pt/1.4 Tahoma, Arial, sans-serif;
+  }
+
+  .school-timetable-print > header {
+    display: flex;
+    align-items: flex-start;
+    gap: 12pt;
+    margin-bottom: 14pt;
+  }
+
+  .school-timetable-print h1 {
+    margin: 2pt 0;
+    font-size: 17pt;
+    font-weight: 700;
+  }
+
+  .school-timetable-print table {
+    width: 100%;
+    margin-bottom: 12pt;
+    border-collapse: collapse;
+  }
+
+  .school-timetable-print caption {
+    padding-bottom: 3pt;
+    text-align: start;
+    font-weight: 700;
+    break-after: avoid;
+  }
+
+  .school-timetable-print thead {
+    display: table-header-group;
+  }
+
+  .school-timetable-print tr {
+    break-inside: avoid;
+  }
+
+  .school-timetable-print th,
+  .school-timetable-print td {
+    border: 0.6pt solid #7d7585;
+    padding: 4pt;
+    text-align: start;
+    vertical-align: top;
+  }
+
+  .school-timetable-print td:nth-child(2) {
+    white-space: nowrap;
+  }
+}

@@ -1,0 +1,129 @@
+/* Shared surfaces for the school portal, dashboards, and native WebView. */
+:root[data-qadisiyah] {
+  --background: 238 35% 97%;
+  --foreground: 244 31% 17%;
+  --card: 0 0% 100%;
+  --card-foreground: var(--foreground);
+  --popover: var(--card);
+  --popover-foreground: var(--foreground);
+  --primary: 251 42% 46%;
+  --primary-foreground: 0 0% 100%;
+  --muted: 242 34% 94%;
+  --muted-foreground: 244 13% 40%;
+  --border: 242 24% 89%;
+  --input: 243 19% 73%;
+  --ring: var(--primary);
+  --gradient-hero: linear-gradient(120deg, #332d59, #53468a 68%, #635398);
+  --gradient-primary: linear-gradient(120deg, #534197, #6657ae);
+  --surface-shadow: 0 3px 6px -4px #29235c0c, 0 12px 35px -16px #29235c22;
+  --action-blue: #335ec6;
+  --hero-paper: linear-gradient(115deg,#dcdafa,#eeeafa 50%,#fff3e4);
+  --spring: cubic-bezier(.22,1.45,.38,1);
+}
+:root.dark[data-qadisiyah] {
+  --background: 254 23% 11%;
+  --foreground: 241 40% 96%;
+  --card: 252 21% 16%;
+  --primary: 252 89% 82%;
+  --primary-foreground: 254 35% 16%;
+  --muted: 252 21% 23%;
+  --muted-foreground: 247 20% 78%;
+  --border: 252 18% 28%;
+  --input: 252 13% 52%;
+  --hero-paper: linear-gradient(115deg,#3f386b,#302842,#302a3c);
+  --action-blue: #9bafff;
+  --surface-shadow: 0 8px 24px -12px #0005;
+}
+[data-qadisiyah] body {font-family: var(--school-heading-font)}
+.q-auth .rubber-segment[data-equal] {
+  width: 100%; min-width: 0; grid-auto-columns: minmax(0,1fr);
+}
+.q-auth .rubber-segment__item { min-width:0; padding-inline:.25rem; gap:.35rem; opacity:1 }
+@media (max-width: 350px) {
+  .q-auth .rubber-segment__item { font-size:.84rem; gap:.2rem }
+}
+[data-qadisiyah] :is(.school-life-main, #school-main) { line-height: 1.65; }
+[data-qadisiyah] :is(.q-card,#school-main,[role=dialog]) :where(button:not(.q-choice),a.inline-flex) {
+  touch-action: manipulation;
+}
+[data-qadisiyah] [role=tablist] {
+  background-color:hsl(var(--muted));
+  border-radius:1.15rem;
+}
+[data-qadisiyah] [role=tablist] [role=tab] {border-radius:.9rem}
+[data-qadisiyah] [role=tablist] [role=tab][aria-selected=true] {
+  color:hsl(var(--primary));background:hsl(var(--card));box-shadow:var(--surface-shadow);
+}
+[data-qadisiyah] :is([role=menu],[role=listbox]) {border-radius:1rem;box-shadow:0 14px 38px -14px #25204145}
+[data-qadisiyah] :is([role=option],[role=menuitem]) {border-radius:.7rem}
+[data-qadisiyah] :where(header.sticky) { backdrop-filter: blur(20px); }
+[data-qadisiyah] :is(.q-card, #school-main :where(section,form,article,details).bg-card, [role=dialog].bg-background) {
+  border-radius: 1.4rem;
+  box-shadow: var(--surface-shadow);
+}
+[data-qadisiyah] #school-main :is(input:not([type]),input:is([type=text],[type=search],[type=password]),select,textarea) {
+  border-radius: .85rem;
+  min-height: 2.75rem;
+}
+[data-qadisiyah] :where(input,textarea,select,[role=combobox]):focus-visible {
+  outline: 2px solid hsl(var(--ring)); outline-offset: 2px;
+}
+[data-qadisiyah] [aria-label="خدمات المدرسة"] {
+  border: 0; gap: .55rem; padding-bottom: 0;
+}
+[data-qadisiyah] [aria-label="خدمات المدرسة"] a {
+  border-radius: 1rem; padding: .55rem .7rem; box-shadow: var(--surface-shadow);
+}
+[data-qadisiyah] [aria-label="خدمات المدرسة"] a:not([aria-current]) svg {color: hsl(var(--primary))}
+[data-qadisiyah] [aria-label="خدمات المدرسة"] a[aria-current] { box-shadow: 0 6px 14px -7px hsl(var(--primary)/.6) }
+[data-qadisiyah] [aria-label="التنقل السفلي"] > div {
+  background: hsl(var(--card)/.84); backdrop-filter: saturate(160%) blur(22px);
+  box-shadow: 0 8px 30px -4px #25234c25, inset 0 1px 1px #fff5;
+}
+[data-qadisiyah] [aria-label="التنقل السفلي"] button[aria-current] {color:var(--action-blue)}
+[data-qadisiyah] .nav-thumb { background: hsl(var(--primary)/.11); position:absolute; inset:0; border-radius: 999px }
+.portal-banner {
+  display: grid; grid-template-columns: 1.16fr 1fr; align-items: center;
+  gap: 1rem; background: var(--hero-paper); border-radius: 2rem;
+  overflow: hidden; padding: 2rem 5%; min-height: 19rem;
+}
+.portal-content {max-width: 28rem}
+.portal-content h1 {font-size:clamp(2rem,4.5vw,3.5rem); font-weight:800; line-height:1.35}
+.portal-content p:last-of-type {max-width: 26rem; margin-top:.65rem; text-wrap:balance}
+.school-scene {width:100%; max-width:27rem; justify-self:center; overflow: visible}
+.portal-roles {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:1rem; margin-top:1.5rem}
+.portal-link {
+  position:relative; display:flex; flex-direction:column; gap:1.1rem;
+  background:hsl(var(--card)); padding:1.4rem; border-radius:1.6rem; box-shadow:var(--surface-shadow);
+  border:1px solid transparent; --tone:#5342a7; --tint:#eeeaff;
+}
+.portal-link:nth-child(2) {--tone:#2265bd;--tint:#e1efff}
+.portal-link:nth-child(3) {--tone:#12695e;--tint:#dbf6ed}
+.portal-link:nth-child(4) {--tone:#a05221;--tint:#ffedd6}
+.portal-link:focus-visible {outline:3px solid hsl(var(--primary)); outline-offset:3px}
+.portal-badge {display:grid; place-items:center; width:3.5rem; height:3.5rem; border-radius:1.15rem; background:var(--tint);color:var(--tone)}
+.portal-badge svg {width:1.75rem;height:1.75rem;stroke-width:1.85}
+.portal-next {position:absolute;inset-inline-end:1.4rem;top:2.4rem; width:1.25rem;height:1.25rem;color:hsl(var(--primary))}
+@media (max-width: 950px) {
+  .portal-roles {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width: 680px) {
+  .portal-banner {grid-template-columns:1fr; text-align:center; gap:.25rem; padding:1.5rem 1rem .35rem; border-radius:1.6rem}
+  .portal-content {margin:auto}
+  .portal-content .flex {justify-content:center}
+  .portal-content p:first-child {margin-bottom:.25rem}
+  .portal-content p:last-of-type {font-size:.98rem; line-height:1.7;max-width:19rem;margin:.25rem auto 0}
+  .school-scene {max-width:14.5rem}
+  .portal-roles {margin-top:1rem; gap:.75rem}
+  .portal-link {border-radius:1.25rem; padding:1rem; gap:.75rem}
+  .portal-next {inset-inline-end:1rem; top:1.9rem; width:1rem; height:1rem}
+  .portal-badge {width:2.7rem;height:2.7rem;border-radius:.9rem}
+  .portal-badge svg {width:1.45rem;height:1.45rem}
+  .portal-link .text-lg {font-size:1.02rem}
+}
+@media (max-width:359px) {
+  .portal-link {padding:.8rem}
+  .portal-link .text-lg {font-size:.95rem}
+  .portal-roles {gap:.5rem}
+  [data-qadisiyah] [aria-label="خدمات المدرسة"] a {font-size:.79rem; padding:.45rem}
+}

@@ -1,0 +1,1 @@
+REVOKE ALL ON FUNCTION public.set_conversation_participant_names() FROM PUBLIC, anon, authenticated;
