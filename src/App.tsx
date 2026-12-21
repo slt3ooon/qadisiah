@@ -157,6 +157,8 @@ class RouteErrorBoundary extends React.Component<ErrorBoundaryProps, ErrorBounda
   }
 }
 
+const GamesPage = lazy(() => import('./features/school-life/games/GamesPage'));
+
 const App = () => {
   const isNative = isNativeApp();
   const home = isQadisiyahProject ? <Navigate to="/qadisiyah" replace /> : isNative ? <MobileApp /> : <Index />;
@@ -179,6 +181,7 @@ const App = () => {
                     <Route path="/qadisiyah" element={<QadisiyahHome />} />
                     <Route path="/qadisiyah/login" element={<IdentityIntro><QadisiyahStudentLogin /></IdentityIntro>} />
                     <Route path="/qadisiyah/staff-login" element={<IdentityIntro><QadisiyahLegacyStaffLogin /></IdentityIntro>} />
+                    <Route path="/qadisiyah/games" element={<GamesPage />} />
                     <Route path="/school-life" element={<SchoolLifePage />} />
                     <Route path="/school-life/learning" element={<SchoolLearningPage />} />
                     <Route path="/school-life/resources" element={<SchoolResourcesPage />} />

@@ -1,5 +1,5 @@
 import { useId, useLayoutEffect, useRef, useState } from 'react';
-import { Archive, BellRing, LayoutGrid, ChevronUp, BookOpen, BriefcaseBusiness, CalendarDays, CalendarRange, HeartHandshake, LibraryBig, ListChecks, Mail } from 'lucide-react';
+import { Archive, BellRing, LayoutGrid, ChevronUp, BookOpen, BriefcaseBusiness, CalendarDays, CalendarRange, HeartHandshake, LibraryBig, ListChecks, Mail, Gamepad2 } from 'lucide-react';
 import { NavLink } from 'react-router-dom';
 import { cn } from '@/lib/utils';
 import type { SchoolLiveProfile } from './api';
@@ -22,6 +22,7 @@ export function SchoolServicesNav({ role, brand }: Pick<SchoolLiveProfile, 'role
       { path: '/school-life/resources', name: 'المصادر الدراسية', icon: LibraryBig },
       { path: '/school-life/calendar', name: 'التقويم الدراسي', icon: CalendarRange },
       { path: '/school-life/history', name: 'السجل الدراسي', icon: Archive },
+      { path: '/qadisiyah/games', name: 'ألعاب القادسية', icon: Gamepad2 },
     ] : []),
     { path: '/school-life/community', name: role === 'student' ? 'التعاميم' : 'التعاميم والبريد', icon: Mail },
     { path: '/school-life/care', name: role === 'student' ? 'تواصل مع المرشد' : 'الرعاية الطلابية', icon: HeartHandshake },
